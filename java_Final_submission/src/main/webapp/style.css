@@ -1,0 +1,244 @@
+/* ============================================================
+   Στυλ εφαρμογής - Πανεπιστημιακό Πληροφοριακό Σύστημα
+   Μοντέρνο dashboard: navy sidebar, λευκές κάρτες, πορτοκαλί accents
+   ============================================================ */
+
+:root {
+    --navy: #1e2a4a;
+    --navy-2: #26365e;
+    --navy-grad: linear-gradient(180deg, #26365e 0%, #182140 100%);
+    --orange: #f5a623;
+    --orange-dark: #e08c00;
+    --bg: #e9edf4;
+    --card: #ffffff;
+    --text: #2b3245;
+    --muted: #8a93a6;
+    --line: #eef1f6;
+    --shadow: 0 8px 24px rgba(30, 42, 74, 0.10);
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }   /* Ομαλή κύλιση στα anchor links του μενού */
+.card, .summary-card { scroll-margin-top: 24px; }
+
+body {
+    font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    margin: 0;
+    font-size: 18px;
+    line-height: 1.5;
+}
+
+/* ---------- Σκελετός σελίδας (sidebar + περιεχόμενο) ---------- */
+.app { display: flex; min-height: 100vh; }
+
+.sidebar {
+    width: 310px;
+    flex-shrink: 0;
+    background: var(--navy-grad);
+    color: #fff;
+    display: flex;
+    flex-direction: column;
+    padding: 40px 0 26px;
+    /* Σταθερό sidebar: μένει στη θέση του κατά το scroll */
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    align-self: flex-start;
+    overflow-y: auto;
+}
+
+.avatar {
+    width: 112px; height: 112px;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--navy);
+    display: flex; align-items: center; justify-content: center;
+    font-size: 46px; font-weight: 700;
+    margin: 0 auto 18px;
+    box-shadow: 0 6px 16px rgba(0,0,0,.25);
+}
+
+.sidebar .name { text-align: center; font-size: 23px; font-weight: 700; padding: 0 16px; }
+.sidebar .meta { text-align: center; font-size: 16px; color: #9fb0d0; margin-top: 6px; padding: 0 16px; }
+
+.nav { margin-top: 36px; display: flex; flex-direction: column; }
+.nav a {
+    display: flex; align-items: center; gap: 12px;
+    padding: 17px 30px;
+    color: #c9d4ea; text-decoration: none;
+    font-size: 18px; font-weight: 600;
+    border-left: 4px solid transparent;
+    transition: all .15s ease;
+}
+.nav a:hover, .nav a.active {
+    background: rgba(255,255,255,.07);
+    color: #fff;
+    border-left-color: var(--orange);
+}
+
+.sidebar .logout {
+    margin: auto 22px 0;
+    text-align: center;
+    padding: 15px;
+    border: 1px solid rgba(255,255,255,.25);
+    border-radius: 10px;
+    color: #dbe3f5; text-decoration: none;
+    font-size: 17px; font-weight: 600;
+    transition: background .15s ease;
+}
+.sidebar .logout:hover { background: rgba(255,255,255,.1); }
+
+.main { flex: 1; padding: 38px 44px 10px; min-width: 0; }
+
+.topbar { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; }
+.topbar h1 { margin: 0; font-size: 33px; color: var(--text); letter-spacing: .2px; }
+.topbar .sub { color: var(--muted); font-size: 18px; }
+
+/* ---------- Κάρτες στατιστικών ---------- */
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+    gap: 26px;
+    margin-bottom: 30px;
+}
+.stat-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 26px 28px;
+    box-shadow: var(--shadow);
+}
+.stat-card .label {
+    display: flex; justify-content: space-between; align-items: center;
+    font-size: 17px; color: var(--muted); font-weight: 600;
+}
+.stat-card .label .ic { color: var(--orange); font-size: 21px; }
+.stat-card .value { font-size: 46px; font-weight: 700; margin-top: 10px; color: var(--text); }
+.stat-card.primary { background: var(--navy); }
+.stat-card.primary .label, .stat-card.primary .value { color: #fff; }
+.stat-card.primary .label { color: #c9d4ea; }
+
+/* ---------- Κάρτες περιεχομένου ---------- */
+.card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 30px 32px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+.card > h3 { margin: 0 0 20px; font-size: 23px; color: var(--text); }
+.card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.card-head h3 { margin: 0; font-size: 23px; }
+
+/* ---------- Κουμπιά ---------- */
+.btn-submit {
+    background: var(--navy);
+    color: #fff; border: none;
+    padding: 17px 26px; border-radius: 10px;
+    cursor: pointer; font-weight: 700;
+    width: 100%; font-size: 18.5px; margin-top: 12px;
+    transition: background .15s ease;
+}
+.btn-submit:hover { background: var(--navy-2); }
+
+.btn-accent {
+    background: var(--orange);
+    color: #fff; border: none;
+    padding: 12px 22px; border-radius: 10px;
+    cursor: pointer; font-weight: 700; font-size: 17px;
+    transition: background .15s ease;
+}
+.btn-accent:hover { background: var(--orange-dark); }
+
+/* ---------- Μηνύματα ---------- */
+.alert { padding: 18px 22px; margin-bottom: 24px; border-radius: 10px; font-weight: 600; font-size: 18px; }
+.alert-success { background: #e7f5ec; color: #1e7c45; border: 1px solid #c4e6d2; }
+.alert-danger  { background: #fdecea; color: #b3392e; border: 1px solid #f5c6c0; }
+
+/* ---------- Φόρμες ---------- */
+.form-group { margin-bottom: 20px; }
+.form-group label { display: block; font-weight: 600; margin-bottom: 8px; color: var(--text); font-size: 17.5px; }
+input[type="text"], input[type="password"], input[type="number"], select {
+    padding: 15px 16px; border-radius: 10px;
+    border: 1px solid #d9dfe9; width: 100%;
+    font-size: 18px; background: #fbfcfe; color: var(--text);
+}
+/* Χώρος για το βελάκι του dropdown ώστε να μην πέφτει πάνω στο κείμενο */
+select { padding-right: 42px; text-overflow: ellipsis; white-space: nowrap; overflow: hidden; }
+input:focus, select:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(30,42,74,.12); }
+
+/* ---------- Πίνακες ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 18px; }
+th, td { padding: 17px 19px; text-align: left; border-bottom: 1px solid var(--line); }
+th {
+    font-size: 15px; text-transform: uppercase; letter-spacing: .6px;
+    color: var(--muted); background: transparent;
+    border-bottom: 2px solid var(--line);
+}
+tbody tr:last-child td { border-bottom: none; }
+tbody tr:hover { background: #f8fafd; }
+
+.grade-badge {
+    background: #fff3df; color: #b97a08;
+    padding: 7px 17px; border-radius: 22px; font-weight: 700; font-size: 17px;
+}
+.prof-badge {
+    background: #eef1f8; color: var(--navy);
+    padding: 7px 15px; border-radius: 22px; font-weight: 600; font-size: 17px;
+}
+.sem-title {
+    display: flex; justify-content: space-between; align-items: center;
+    background: #f4f6fb; color: var(--navy);
+    padding: 15px 19px; border-radius: 10px;
+    margin: 26px 0 8px; font-weight: 700; font-size: 19px;
+}
+.sem-title .avg { background: var(--orange); color: #fff; padding: 6px 17px; border-radius: 22px; font-size: 16.5px; }
+.empty { text-align: center; color: var(--muted); font-style: italic; padding: 24px; font-size: 17px; }
+
+.summary-card {
+    background: var(--navy); color: #fff;
+    padding: 26px 30px; border-radius: 14px;
+    font-weight: 600; font-size: 21px;
+    box-shadow: var(--shadow);
+    margin-bottom: 30px;
+}
+.summary-card .big { color: var(--orange); font-size: 32px; font-weight: 700; }
+
+/* ---------- Σελίδα εισόδου (index) ---------- */
+.hero-panel {
+    width: 520px; flex-shrink: 0;
+    background: var(--navy-grad); color: #fff;
+    padding: 64px 52px;
+    display: flex; flex-direction: column;
+}
+.hero-panel h2 { font-size: 35px; margin: 0 0 6px; line-height: 1.3; }
+.hero-panel .divider { width: 68px; height: 4px; background: var(--orange); border: none; margin: 20px 0 24px; }
+.hero-panel p { color: #b9c5de; font-size: 19px; line-height: 1.6; }
+.role {
+    background: rgba(255,255,255,.06);
+    border-left: 4px solid var(--orange);
+    border-radius: 10px;
+    padding: 17px 20px; margin-top: 18px;
+    font-size: 17px; color: #c9d4ea; line-height: 1.55;
+}
+.role b { color: #fff; display: block; margin-bottom: 3px; }
+
+.login-main { display: flex; flex-direction: column; align-items: center; justify-content: center; }
+.login-card {
+    background: var(--card); border-radius: 16px;
+    box-shadow: var(--shadow);
+    padding: 44px 48px; width: 100%; max-width: 520px;
+}
+.login-card h3 { margin: 0 0 6px; font-size: 29px; }
+.login-card .hint { color: var(--muted); font-size: 17px; margin-bottom: 26px; }
+
+@media (max-width: 900px) {
+    .app { flex-direction: column; }
+    .sidebar, .hero-panel { width: 100%; }
+    .sidebar { position: static; height: auto; }
+}
+
+/* ---------- Footer ---------- */
+.footer { text-align: center; color: var(--muted); font-size: 15px; padding: 20px 0 24px; }
